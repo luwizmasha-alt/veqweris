@@ -5,6 +5,7 @@ import { AuthProvider } from '@/components/auth-provider'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { CursorSystem } from '@/components/cursor-system'
+import { PageMediaBackdrop } from '@/components/page-media-backdrop'
 import './globals.css'
 
 const geistSans = Geist({
@@ -81,11 +82,14 @@ export default function RootLayout({
         </a>
         <AuthProvider>
           <CursorSystem />
+          <PageMediaBackdrop />
           <SiteHeader />
-          <div id="main-content" tabIndex={-1} className="scroll-mt-20 outline-none">
+          <div id="main-content" tabIndex={-1} className="relative z-10 scroll-mt-20 outline-none">
             {children}
           </div>
-          <SiteFooter />
+          <div className="relative z-10">
+            <SiteFooter />
+          </div>
           {process.env.NODE_ENV === 'production' && <Analytics />}
         </AuthProvider>
       </body>

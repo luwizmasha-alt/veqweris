@@ -63,6 +63,23 @@ export default function AboutPage() {
       </Section>
 
       <Section className="border-b border-border">
+        <Reveal>
+          <SectionHeader eyebrow="Inside VEQWERIS" title="Robotics, intelligence and mechatronics" />
+          <div className="mt-8 overflow-hidden rounded-lg border border-border bg-card">
+            <video
+              className="aspect-video w-full bg-black object-contain"
+              controls
+              preload="metadata"
+              playsInline
+            >
+              <source src="/media/about/whatsapp-video.mp4" type="video/mp4" />
+              Your browser does not support the video element.
+            </video>
+          </div>
+        </Reveal>
+      </Section>
+
+      <Section className="border-b border-border">
         <SectionHeader eyebrow="How it connects" title="The relationship between our work" />
         <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
           {connections.map((item, i) => (
