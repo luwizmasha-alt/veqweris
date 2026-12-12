@@ -21,9 +21,12 @@ export function PageMediaBackdrop() {
   if (!pathname || pathname === '/') return null
 
   const isGamingPage = pathname === '/gaming' || pathname.startsWith('/gaming/')
+  const isMusicPage = pathname === '/music' || pathname.startsWith('/music/')
   const background = isGamingPage
     ? '/media/gaming/veqweris-gaming.png'
-    : backgrounds[[...pathname].reduce((total, character) => total + character.charCodeAt(0), 0) % backgrounds.length]
+    : isMusicPage
+      ? '/media/music/veqweris-music.png'
+      : backgrounds[[...pathname].reduce((total, character) => total + character.charCodeAt(0), 0) % backgrounds.length]
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
