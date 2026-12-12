@@ -20,12 +20,15 @@ export function PageMediaBackdrop() {
 
   if (!pathname || pathname === '/') return null
 
-  const index = [...pathname].reduce((total, character) => total + character.charCodeAt(0), 0) % backgrounds.length
+  const isGamingPage = pathname === '/gaming' || pathname.startsWith('/gaming/')
+  const background = isGamingPage
+    ? '/media/gaming/veqweris-gaming.png'
+    : backgrounds[[...pathname].reduce((total, character) => total + character.charCodeAt(0), 0) % backgrounds.length]
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <img
-        src={backgrounds[index]}
+        src={background}
         alt=""
         className="h-full w-full object-cover object-center opacity-25 saturate-[0.8]"
       />
